@@ -1,0 +1,28 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
+@font-face{font-family:Fraunces;font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/fraunces-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-weight:600;font-style:normal;font-display:swap;src:url(../fonts/fraunces-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/fraunces-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(../fonts/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(../fonts/nunito-latin-700-normal.woff2) format("woff2")}
+:root{--ink:#2b3a1c;--acc:#e8683a;--panel:rgba(255,250,236,.72);--ease:cubic-bezier(.32,.72,0,1);transition:--x 1s}
+body.dusk{--ink:#f3eeff;--acc:#ffb86b;--panel:rgba(30,28,74,.6)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#cdeeff;color:var(--ink);font-family:Nunito,system-ui,sans-serif;overflow:hidden;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+header{position:fixed;left:max(18px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));display:flex;gap:12px;align-items:flex-start;pointer-events:none;animation:in 1.2s var(--ease) both}
+h1{margin:0;font:600 clamp(46px,9.5vw,86px)/.9 Fraunces,serif;letter-spacing:-.03em;font-variation-settings:"SOFT" 100;text-shadow:0 2px 24px rgba(255,255,255,.5)}
+#hint{margin:8px 0 0;max-width:240px;font-size:13px;font-weight:600;opacity:.8;line-height:1.35}
+.back{pointer-events:auto;margin-top:6px;width:40px;height:40px;display:grid;place-items:center;border-radius:14px 14px 4px 14px;background:var(--panel);backdrop-filter:blur(10px);color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);transition:transform .25s var(--ease)}
+.back:active{transform:scale(.92)}.back svg{width:18px;height:18px}
+#bar{position:fixed;left:50%;bottom:max(32px,calc(env(safe-area-inset-bottom) + 26px));display:flex;gap:10px;animation:up 1.2s .2s var(--ease) both;transform:translateX(-50%)}
+.grp{display:flex;gap:4px;padding:6px;border-radius:22px 22px 7px 22px;background:var(--panel);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),0 16px 36px -18px rgba(20,40,10,.5)}
+#bar button{display:flex;align-items:center;gap:6px;padding:10px 13px;border:0;border-radius:15px 15px 5px 15px;background:transparent;color:var(--ink);font:700 13px Nunito,sans-serif;cursor:pointer;transition:background .25s,color .25s,transform .25s var(--ease)}
+#bar button svg{width:20px;height:20px}
+#bar button.on{background:var(--acc);color:#fff}
+#bar button:active{transform:scale(.92)}
+#bar button:focus-visible,.back:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+footer{position:fixed;bottom:max(8px,env(safe-area-inset-bottom));width:100%;text-align:center;font-size:11px;opacity:.5;pointer-events:none}
+@keyframes in{from{opacity:0;transform:translateY(-10px)}}
+@keyframes up{from{opacity:0;transform:translate(-50%,14px)}}
+@media(prefers-reduced-motion:reduce){header,#bar{animation:none}}
+@media(max-width:560px){#bar button span{display:none}#bar button{padding:11px 12px}#bar{gap:6px}}

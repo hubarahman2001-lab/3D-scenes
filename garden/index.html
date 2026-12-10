@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#cdeeff">
+<title>Garden · 3D Scenes</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/":"../vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<header>
+  <a class="back" href="../" aria-label="Back to all scenes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg></a>
+  <div>
+    <h1>Garden</h1>
+    <p id="hint">Drag to look around, even underneath. Tap the grass to plant a flower.</p>
+  </div>
+</header>
+<nav id="bar">
+  <div class="grp" id="times">
+    <button data-t="day" class="on" aria-label="Day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg><span>Day</span></button>
+    <button data-t="golden" aria-label="Golden hour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 17a6 6 0 0 1 12 0M3 17h18M12 5v2M4.5 9.5L6 11M19.5 9.5L18 11M7 21h10"/></svg><span>Golden</span></button>
+    <button data-t="dusk" aria-label="Dusk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Dusk</span></button>
+  </div>
+  <div class="grp">
+    <button id="bWind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h7"/></svg><span>Wind</span></button>
+    <button id="bDrift" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/></svg><span>Drift</span></button>
+    <button id="bSound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg><span>Sound</span></button>
+  </div>
+</nav>
+<footer>© 2026 Huba Rahman</footer>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04283c">
+<title>Reef · 3D Scenes</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/":"../vendor/addons/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<header>
+  <a class="back" href="../" aria-label="Back to all scenes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg></a>
+  <div>
+    <h1>Reef</h1>
+    <p id="hint">Drag to look around. Tap the water to scatter the fish.</p>
+  </div>
+</header>
+<nav id="bar">
+  <button id="bFeed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="1.6"/><circle cx="15" cy="5" r="1.3"/><circle cx="12" cy="11" r="1.8"/><path d="M4 18c3-3 6-3 8 0 2-3 5-3 8 0"/></svg><span>Feed</span></button>
+  <button id="bDrift" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v4h-4"/></svg><span>Drift</span></button>
+  <button id="bSound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Sound</span></button>
+</nav>
+<footer>© 2026 Huba Rahman</footer>
+<script type="module" src="scene.js"></script>
+</body>
+</html>

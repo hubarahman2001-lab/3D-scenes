@@ -1,0 +1,32 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
+@font-face{font-family:"Instrument Serif";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}
+:root{--ease:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#04283c;font-family:Nunito,system-ui,sans-serif;overflow:hidden}
+main{position:fixed;inset:0;display:flex}
+.half{position:relative;flex:1;overflow:hidden;color:#fff;text-decoration:none;transition:flex .7s var(--ease);outline-offset:-4px}
+.half:hover,.half:focus-visible{flex:1.35}
+.half svg{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.04);transition:transform .9s var(--ease)}
+.half:hover svg{transform:scale(1.1)}
+.reef{clip-path:polygon(0 0,100% 0,calc(100% - 38px) 100%,0 100%)}
+.garden{margin-left:-38px;clip-path:polygon(38px 0,100% 0,100% 100%,0 100%)}
+.label{position:absolute;left:0;right:0;bottom:max(70px,calc(env(safe-area-inset-bottom) + 60px));padding:0 8%;display:flex;flex-direction:column;gap:8px;text-shadow:0 2px 22px rgba(0,0,0,.35)}
+.name{font:italic 400 clamp(64px,11vw,140px)/.85 "Instrument Serif",serif;letter-spacing:-.02em}
+.garden .name{font:600 clamp(54px,9vw,116px)/.9 Fraunces,serif;letter-spacing:-.04em;color:#2b3a1c;text-shadow:0 2px 22px rgba(255,255,255,.6)}
+.sub{font-weight:700;font-size:14px;max-width:260px;line-height:1.35}
+.garden .sub{color:#2b3a1c;text-shadow:none}
+h1{position:fixed;left:50%;top:max(18px,env(safe-area-inset-top));transform:translateX(-50%);margin:0;padding:8px 20px 10px;border-radius:20px 20px 6px 20px;background:rgba(255,255,255,.9);color:#04283c;font:700 15px Nunito,sans-serif;letter-spacing:.01em;pointer-events:none;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+h1 span{color:#e8683a}
+footer{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));width:100%;text-align:center;font-size:11px;color:#fff;opacity:.7;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+@keyframes drift{50%{transform:translateX(26px)}}@keyframes bob{50%{transform:translateY(-10px)}}@keyframes sway{50%{transform:rotate(1.6deg)}}
+.fish{animation:drift 6s ease-in-out infinite}.f2{animation-duration:8s;animation-direction:reverse}
+.kelp{transform-origin:50% 100%;animation:sway 5s ease-in-out infinite;transform-box:fill-box}
+.sun{animation:bob 7s ease-in-out infinite}.tree{transform-origin:175px 426px;animation:sway 6s ease-in-out infinite}
+.label{animation:rise 1s .15s var(--ease) both}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:700px){main{flex-direction:column}.half{flex:1}.half:hover{flex:1}
+ .reef{clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),0 100%)}.garden{margin:-22px 0 0;clip-path:polygon(0 22px,100% 0,100% 100%,0 100%)}
+ .label{bottom:28px;padding:0 24px}.name{font-size:56px}.garden .name{font-size:48px}.sub{font-size:13px;max-width:none}h1{top:auto;bottom:max(16px,env(safe-area-inset-bottom));display:none}}

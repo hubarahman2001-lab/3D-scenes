@@ -30,3 +30,6 @@ footer{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));width:100%;te
 @media(max-width:700px){main{flex-direction:column}.half{flex:1}.half:hover{flex:1}
  .reef{clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),0 100%)}.garden{margin:-22px 0 0;clip-path:polygon(0 22px,100% 0,100% 100%,0 100%)}
  .label{bottom:28px;padding:0 24px}.name{font-size:56px}.garden .name{font-size:48px}.sub{font-size:13px;max-width:none}h1{top:auto;bottom:max(16px,env(safe-area-inset-bottom));display:none}}
+
+/* tool-book animation tip: press scale 0.97 (individual property, safe with any transform) */
+button:not(:disabled):active{scale:.97;transition:scale .12s cubic-bezier(.32,.72,0,1)}

@@ -7,10 +7,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#04283c;font-family:Nunito,system-ui,sans-serif;overflow:hidden}
 main{position:fixed;inset:0;display:flex}
-.half{position:relative;flex:1;overflow:hidden;color:#fff;text-decoration:none;transition:flex .7s var(--ease);outline-offset:-4px}
-.half:hover,.half:focus-visible{flex:1.35}
-.half svg{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.04);transition:transform .9s var(--ease)}
-.half:hover svg{transform:scale(1.1)}
+.half{position:relative;flex:1;overflow:hidden;color:#fff;text-decoration:none;transition:flex .7s var(--ease);outline-offset:-4px}.half:focus-visible{flex:1.35}@media (hover:hover) and (pointer:fine){.half:hover{flex:1.35}}
+.half svg{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.04);transition:transform .9s var(--ease)}@media (hover:hover) and (pointer:fine){.half:hover svg{transform:scale(1.1)}}
 .reef{clip-path:polygon(0 0,100% 0,calc(100% - 38px) 100%,0 100%)}
 .garden{margin-left:-38px;clip-path:polygon(38px 0,100% 0,100% 100%,0 100%)}
 .label{position:absolute;left:0;right:0;bottom:max(70px,calc(env(safe-area-inset-bottom) + 60px));padding:0 8%;display:flex;flex-direction:column;gap:8px;text-shadow:0 2px 22px rgba(0,0,0,.35)}

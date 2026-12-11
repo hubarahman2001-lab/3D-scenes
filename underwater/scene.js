@@ -151,7 +151,7 @@ const schools=[
  {n:70,col:'#26b6ff',y:2.6,r:5,w:-.26,s:[.2,.3]},
  {n:60,col:'#f2f7ff',y:5.6,r:9.5,w:.15,s:[.2,.28]},
  {n:40,col:'#ffd23f',y:3.4,r:3.6,w:-.33,s:[.22,.3]},
- {n:7,col:'#5d7a99',y:6.5,r:12,w:.07,s:[.8,1.1]}];
+ {n:7,col:'#9ec3e0',y:6.5,r:12,w:.07,s:[.8,1.1]}];
 const NF=schools.reduce((a,s)=>a+s.n,0);
 const fishMesh=new THREE.InstancedMesh(fishGeo,fishMat,NF);fishMesh.frustumCulled=false;scene.add(fishMesh);
 const F={p:new Float32Array(NF*3),v:new Float32Array(NF*3),o:new Float32Array(NF*3),s:new Float32Array(NF),sc:new Uint8Array(NF),sp:new Float32Array(NF)};
@@ -176,6 +176,10 @@ const jellies=[];
     const g=new THREE.Group();
     const bell=new THREE.Mesh(bellG,new THREE.MeshStandardMaterial({color:c[0],emissive:c[1],emissiveIntensity:.9,transparent:true,opacity:.5,roughness:.2,depthWrite:false,side:THREE.DoubleSide}));
     g.add(bell);
+    // scalloped frilly rim of lobes around the bell edge
+    const rimMat=new THREE.MeshStandardMaterial({color:c[0],emissive:c[1],emissiveIntensity:.85,transparent:true,opacity:.6,roughness:.3,depthWrite:false});
+    const rimG=new THREE.SphereGeometry(.12,8,6);
+    for(let r=0;r<18;r++){const a=r/18*6.28,lobe=new THREE.Mesh(rimG,rimMat);lobe.position.set(Math.cos(a)*.82,-.03,Math.sin(a)*.82);lobe.scale.set(1,.55,1);g.add(lobe);}
     const tm=new THREE.InstancedMesh(tent,tentMat,12);
     for(let k=0;k<12;k++){const a=k/12*6.28;dummy.position.set(Math.cos(a)*.62,.02,Math.sin(a)*.62);dummy.rotation.set(0,0,0);dummy.scale.set(1,rr(1.4,2.4),1);dummy.updateMatrix();tm.setMatrixAt(k,dummy.matrix);}
     tm.frustumCulled=false;g.add(tm);

@@ -1,0 +1,37 @@
+/* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
+@font-face{font-family:Orbitron;font-weight:700;font-display:swap;src:url(../fonts/orbitron-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Orbitron;font-weight:900;font-display:swap;src:url(../fonts/orbitron-latin-900-normal.woff2) format("woff2")}
+:root{--cy:#35e6ff;--mg:#ff3fa4;--bg:#12062a;--ink:#eafcff;--pn:rgba(18,6,42,.72)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;scrollbar-width:none}*::-webkit-scrollbar{display:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Orbitron,system-ui,sans-serif;font-weight:700;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(10,2,26,.7))}
+.ico{position:fixed;top:max(14px,env(safe-area-inset-top));width:42px;height:42px;display:grid;place-items:center;border:0;color:var(--cy);background:var(--pn);backdrop-filter:blur(8px);clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%);cursor:pointer;z-index:5}
+.back{left:max(14px,env(safe-area-inset-left))}#mute{right:max(14px,env(safe-area-inset-right))}
+.ico svg{width:20px;height:20px}.ico:active{transform:scale(.9)}.ico:focus-visible,.go:focus-visible{outline:2px solid var(--mg);outline-offset:3px}
+#mute .x{display:none}#mute.off .w{display:none}#mute.off .x{display:block}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:3}
+#score{position:absolute;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:6px 26px 8px;background:var(--pn);backdrop-filter:blur(8px);clip-path:polygon(0 0,100% 0,92% 100%,8% 100%)}
+#sc{font:900 clamp(26px,6vw,40px)/1 Orbitron,sans-serif;letter-spacing:.06em;color:var(--ink);text-shadow:0 0 14px var(--cy)}
+#combo{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));display:flex;gap:4px;align-items:center}
+#combo i{width:14px;height:22px;background:rgba(53,230,255,.16);transform:skewX(-20deg);transition:background .15s,box-shadow .15s}
+#combo i.on{background:var(--cy);box-shadow:0 0 10px var(--cy)}
+#cx{margin-left:10px;font-size:20px;color:var(--mg);text-shadow:0 0 12px var(--mg)}
+#spd{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));text-align:right;line-height:1}
+#kmh{font:900 clamp(34px,8vw,56px)/1 Orbitron,sans-serif;color:var(--cy);text-shadow:0 0 18px rgba(53,230,255,.6)}
+#spd span{display:block;font-size:11px;letter-spacing:.3em;opacity:.7;margin-top:4px}
+.panel{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);width:min(88vw,420px);display:grid;gap:16px;justify-items:center;text-align:center;z-index:4;padding:26px 20px;background:var(--pn);backdrop-filter:blur(12px);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px))}
+.panel[hidden],#hud[hidden],#nb[hidden]{display:none}
+h1{margin:0;display:grid;font:900 clamp(54px,16vw,96px)/.92 Orbitron,sans-serif;letter-spacing:.04em}
+h1 span:first-child{color:var(--cy);text-shadow:0 0 28px rgba(53,230,255,.55),3px 0 var(--mg)}
+h1 span:last-child{color:#fff;text-shadow:0 0 28px rgba(255,63,164,.7),-3px 0 var(--cy)}
+.panel p{margin:0;font:700 12px/1.6 Orbitron,sans-serif;letter-spacing:.05em;opacity:.85;max-width:300px}
+.panel small{font-size:10px;letter-spacing:.08em;opacity:.55}
+h2{margin:0;font:900 clamp(34px,10vw,50px) Orbitron,sans-serif;color:var(--mg);text-shadow:0 0 24px rgba(255,63,164,.7);letter-spacing:.06em}
+.res{display:flex;gap:30px}.res span{display:block;font-size:10px;letter-spacing:.3em;opacity:.65}.res b{font:900 32px Orbitron,sans-serif;color:var(--cy)}
+#nb{color:var(--mg);letter-spacing:.3em;animation:pulse 1s infinite alternate}
+.go{display:flex;align-items:center;gap:10px;padding:15px 34px 15px 28px;border:0;font:900 17px Orbitron,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#12062a;background:linear-gradient(100deg,var(--cy),#9af3ff);clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);cursor:pointer;box-shadow:0 0 30px rgba(53,230,255,.5)}
+.go svg{width:20px;height:20px}.go:active{transform:scale(.94)}
+@keyframes pulse{to{opacity:.35}}
+@media(prefers-reduced-motion:reduce){#nb{animation:none}}

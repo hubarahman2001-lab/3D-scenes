@@ -4,6 +4,11 @@
 
 Two small 3D worlds you can look around in. Drag to turn the view, scroll or pinch to zoom, tap to interact. Nothing to install; it runs in the browser.
 
+## Neon Run (game)
+A hover-bike runner on a neon city highway (`neon-run/`). Swipe or tap left/right, arrow keys on a laptop. Dodge the pink walls, grab cyan cells to build a x8 multiplier; speed climbs to 248 km/h. Screen shake, hit-stop, slow-mo crash, speed streaks and a small synth soundtrack. Best score saved on the phone only.
+
+**Design resources used (11 Dec 2026):** game-dev skills repo (gamedev-skills/awesome-gamedev-agent-skills): read game-feel (trauma shake, hit-stop), game-ui-ux, threejs-scene-setup, threejs-materials-lighting, shader-programming, prototype-fast. Orbitron font (SIL OFL, `fonts/LICENSE-orbitron.txt`). OhMyGame was tried but is an Electron app that needs AI keys, so it could not run in this workspace.
+
 ## Reef (underwater)
 
 Schools of fish, drifting jellyfish, coral, swaying kelp, light shafts, rising bubbles and a whale far in the haze. Tap the water to scatter the fish. Feed drops food that the fish chase. Drift turns the slow camera spin on or off. Sound adds a quiet ocean hum and bubble pops.

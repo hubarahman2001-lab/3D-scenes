@@ -251,21 +251,39 @@ ticks.push((T,dt)=>{const r=rabbit;if(r.wait>0){r.wait-=dt;r.g.children[0].scale
   ticks.push((T)=>{rocks.forEach((o,i)=>{o.g.position.y=o.y+Math.sin(T*.5+o.ph)*.35;o.g.rotation.y=T*.1+o.ph;});});
 }
 
+
+// ---------- weeping willows and pampas reeds beside the pond ----------
+{
+  const wm=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.9,emissive:0x2c3a14,emissiveIntensity:.35}),W=[];
+  [[-8.3,.6,1.15],[-2.4,6.1,.95],[-7.6,7.2,1.0]].forEach(([x,z,sc])=>{
+    const gs=[],tr=new THREE.CylinderGeometry(.14,.3,2.6,7);tr.translate(0,1.3,0);gs.push(paint(tr,'#4a3626'));
+    for(let b=0;b<5;b++){const a=b/5*6.283,br=new THREE.CylinderGeometry(.04,.09,1.6,5);br.translate(0,.8,0);br.rotateZ(1.0);br.rotateY(a);br.translate(0,2.3,0);gs.push(paint(br,'#4a3626'));}
+    for(let i=0;i<150;i++){const a=R()*6.283,r=rr(.5,2.2),h=rr(1.6,3.3),g=new THREE.PlaneGeometry(.045,h,1,4);g.translate(0,-h/2,0);const p=g.attributes.position;for(let k=0;k<p.count;k++){const y=-p.getY(k)/h;p.setX(k,p.getX(k)*(1-.6*y)+Math.sin(y*5+i)*.06*y);}
+      g.rotateY(R()*3.14);g.translate(Math.cos(a)*r,rr(3.4,4.1)-r*.25,Math.sin(a)*r);gs.push(paint(g,i%4?'#a4c45c':'#cde08a'));}
+    const m=new THREE.Mesh(mergeGeometries(gs),wm);m.position.set(x,Math.max(0,Hg(x,z))-.05,z);m.scale.setScalar(sc*1.15);scene.add(m);W.push(m);});
+  ticks.push(T=>W.forEach((m,i)=>{m.rotation.z=Math.sin(T*.5+i*1.7)*.025;m.rotation.x=Math.cos(T*.4+i)*.02;}));
+  const st=new THREE.CylinderGeometry(.012,.018,1,4);st.translate(0,.5,0);const pl=new THREE.SphereGeometry(.09,6,5);pl.scale(1,3.4,1);pl.translate(0,1.04,0);
+  const rg=mergeGeometries([paint(st,'#9aa56a'),paint(pl,'#f2e8d4')]),rm=new THREE.InstancedMesh(rg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9}),180),rd=new THREE.Object3D();
+  for(let i=0;i<180;i++){const a=R()*6.283,r=rr(2.3,3.6),x=PP.x+Math.cos(a)*r*1.25,z=PP.z+Math.sin(a)*r;rd.position.set(x,Math.max(-.1,Hg(x,z)),z);rd.rotation.set(rr(-.2,.2),0,rr(-.25,.25));rd.scale.set(1,rr(1.1,2.2),1);rd.updateMatrix();rm.setMatrixAt(i,rd.matrix);}
+  scene.add(rm);
+}
 // ---------- time of day ----------
 const C=h=>new THREE.Color(h);
 const PRE={
- day:{top:C(0x4fa9ff),bot:C(0xd2efff),sun:C(0xfff4d6),si:2.6,sp:[6,10,4],hs:C(0xcfe9ff),hg:C(0x6a8f4a),hi:1.2,fog:C(0xcdeeff),cl:C(0xffffff),fire:0,star:0},
- golden:{top:C(0x7f78d8),bot:C(0xffc79a),sun:C(0xffa85a),si:3,sp:[-10,3.2,6],hs:C(0xffd9b8),hg:C(0x7a6a3a),hi:1.0,fog:C(0xffcba0),cl:C(0xffc9a8),fire:0,star:0},
- dusk:{top:C(0x070b33),bot:C(0x5b3d86),sun:C(0xa9b8ff),si:.9,sp:[-5,8,-7],hs:C(0x6a7ad0),hg:C(0x1c2a3a),hi:.75,fog:C(0x3a3472),cl:C(0x6a72c0),fire:1,star:1}};
+ day:{top:C(0x4fa9ff),bot:C(0xd2efff),sun:C(0xfff4d6),si:2.6,sp:[6,10,4],hs:C(0xcfe9ff),hg:C(0x6a8f4a),hi:1.2,fog:C(0xcdeeff),cl:C(0xffffff),fire:0,star:0,fn:30,ff:110},
+ mist:{top:C(0x9d92bb),bot:C(0xf3d6da),sun:C(0xffe2d2),si:1.7,sp:[-6,5,-9],hs:C(0xeadbea),hg:C(0x59694a),hi:1.05,fog:C(0xe9d4de),cl:C(0xf7e6ec),fire:0,star:0,fn:6,ff:46},
+ golden:{top:C(0x7f78d8),bot:C(0xffc79a),sun:C(0xffa85a),si:3,sp:[-10,3.2,6],hs:C(0xffd9b8),hg:C(0x7a6a3a),hi:1.0,fog:C(0xffcba0),cl:C(0xffc9a8),fire:0,star:0,fn:30,ff:110},
+ dusk:{top:C(0x070b33),bot:C(0x5b3d86),sun:C(0xa9b8ff),si:.9,sp:[-5,8,-7],hs:C(0x6a7ad0),hg:C(0x1c2a3a),hi:.75,fog:C(0x3a3472),cl:C(0x6a72c0),fire:1,star:1,fn:30,ff:110}};
 const cur={top:PRE.day.top.clone(),bot:PRE.day.bot.clone(),sun:PRE.day.sun.clone(),si:2.6,sp:new THREE.Vector3(...PRE.day.sp),hs:PRE.day.hs.clone(),hg:PRE.day.hg.clone(),hi:1.2,fog:PRE.day.fog.clone(),cl:PRE.day.cl.clone(),fire:0,star:0};
-let target=PRE.day;
+let target=PRE.mist;
 function mixTo(k){cur.top.lerp(target.top,k);cur.bot.lerp(target.bot,k);cur.sun.lerp(target.sun,k);cur.hs.lerp(target.hs,k);cur.hg.lerp(target.hg,k);cur.fog.lerp(target.fog,k);cur.cl.lerp(target.cl,k);
   cur.si+=(target.si-cur.si)*k;cur.hi+=(target.hi-cur.hi)*k;cur.fire+=(target.fire-cur.fire)*k;cur.star+=(target.star-cur.star)*k;
   cur.sp.lerp(new THREE.Vector3(...target.sp),k);
   sky.material.uniforms.top.value.copy(cur.top);sky.material.uniforms.bot.value.copy(cur.bot);sky.material.uniforms.sc.value.copy(cur.sun);sky.material.uniforms.sd.value.copy(cur.sp);
   sun.color.copy(cur.sun);sun.intensity=cur.si;sun.position.copy(cur.sp);hemi.color.copy(cur.hs);hemi.groundColor.copy(cur.hg);hemi.intensity=cur.hi;
-  scene.fog.color.copy(cur.fog);flies.material.opacity=cur.fire;stars.material.opacity=cur.star;
+  scene.fog.near+=(target.fn-scene.fog.near)*k;scene.fog.far+=(target.ff-scene.fog.far)*k;scene.fog.color.copy(cur.fog);flies.material.opacity=cur.fire;stars.material.opacity=cur.star;
   clouds.forEach(c=>c.children.forEach(s=>s.material.color.copy(cur.cl)));}
+mixTo(1);
 document.querySelectorAll('#times button').forEach(b=>b.onclick=()=>{target=PRE[b.dataset.t];document.querySelectorAll('#times button').forEach(x=>x.classList.toggle('on',x===b));document.body.classList.toggle('dusk',b.dataset.t==='dusk');chime(b.dataset.t==='dusk'?3:b.dataset.t==='golden'?5:7);});
 
 // ---------- sound ----------

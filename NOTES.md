@@ -10,3 +10,5 @@
 - Garden: Explore (walk) mode added, same controls as the Reef. Test: Garden page, press Explore, hold W.
 
 - Reef: soft crossing light shafts replace the hard cones, a tall dense kelp forest (230 tall serrated fronds) rings the scene, about 1,800 glowing marine-snow specks drift down, water is a deeper teal. Matches the underwater reference more closely.
+
+- Garden now starts in a Misty Dawn (new first time-of-day button): lavender-pink sky, soft low sun, thick fog (fog distance now changes with the time of day). Added three weeping willows and about 180 pampas reeds around the pond. Matches the misty-pond reference more closely.

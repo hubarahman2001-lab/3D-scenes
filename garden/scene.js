@@ -2,6 +2,9 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const $=s=>document.querySelector(s);
 const canvas=$('#c');
@@ -286,7 +289,11 @@ canvas.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.
 $('#bWind').onclick=()=>{gust=1;chime(1);};
 $('#bDrift').onclick=e=>{ctl.autoRotate=!ctl.autoRotate;e.currentTarget.classList.toggle('on',ctl.autoRotate);};
 $('#bDrift').classList.toggle('on',ctl.autoRotate);
-function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<.8?66:50;camera.updateProjectionMatrix();}
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.32,.55,.86);
+composer.addPass(bloom);
+function resize(){renderer.setSize(innerWidth,innerHeight,false);composer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<.8?66:50;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 
 // ---------- loop ----------
@@ -310,7 +317,7 @@ function frame(){
   ff.g.attributes.position.needsUpdate=true;
   clouds.forEach(c=>{c.position.x+=c.userData.sp*dt;if(c.position.x>40)c.position.x=-40;});
   ticks.forEach(f=>f(T,dt));
-  renderer.render(scene,camera);requestAnimationFrame(frame);
+  composer.render();requestAnimationFrame(frame);
 }
 frame();
 window.__garden={tap:tapAt,camera,ctl};

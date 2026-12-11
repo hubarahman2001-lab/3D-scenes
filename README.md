@@ -8,9 +8,8 @@ Two small 3D worlds you can look around in. Drag to turn the view, scroll or pin
 
 Schools of fish, drifting jellyfish, coral, swaying kelp, light shafts, rising bubbles and a whale far in the haze. Tap the water to scatter the fish. Feed drops food that the fish chase. Drift turns the slow camera spin on or off. Sound adds a quiet ocean hum and bubble pops.
 
-## Garden (floating island)
-
-A floating island with about 15,000 blades of grass, eight kinds of flowers, a cherry tree with falling petals, mushrooms and butterflies. Tap the grass to plant flowers that bloom. Day, Golden and Dusk change the sky and light; dusk brings stars and fireflies. Wind makes a gust. Sound adds soft chimes.
+## Garden (misty pond)
+Rebuilt on 11 Dec 2026 to match the misty-pond reference: a real mirror pond (the trees and sky reflect in it, with ripples and a sun glint), four weeping willows with swaying strands, broadleaf trees, reeds and pampas plumes, wildflower banks, lily pads, ducks, drifting mist, light shafts and pollen. Four times of day (Misty dawn, Day, Golden, Dusk with fireflies). Tap the grass to plant a flower, tap the water for a ripple, press Wind for a gust, Explore to walk beside the pond.
 
 ## Run it
 
@@ -25,6 +24,8 @@ Instrument Serif, Fraunces and Nunito, self-hosted (SIL Open Font License, licen
 © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
 
 ## Design resources used
+11 Dec 2026 (Garden rebuild): opened the threejs-game-skills overview page only (its reference files could not be read from here); everything else, including the reflecting water, was written from scratch. Reflector.js is the three.js addon, vendored (MIT).
+
 Checked on 10 Dec 2026 against the free design skills saved in the tool book, read in full: Emil Kowalski's animation review rules (strong ease-out curves, no animation from scale 0, no ease-in on UI, press scale 0.97, reduced motion respected) and Charles' design-principles floors (44px touch targets, 12px minimum text, 16px inputs, hover effects only on real pointers, visible focus, pinch-zoom never locked). Plus the house rules in RULEBOOK.md: drawn SVG icons instead of emoji, self-hosted fonts, its own look.
 
 ## Explore mode (walk or swim)

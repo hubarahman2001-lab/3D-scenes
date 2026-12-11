@@ -14,3 +14,5 @@
 - Garden now starts in a Misty Dawn (new first time-of-day button): lavender-pink sky, soft low sun, thick fog (fog distance now changes with the time of day). Added three weeping willows and about 180 pampas reeds around the pond. Matches the misty-pond reference more closely.
 
 - Garden reworked toward the misty-pond reference (11 Dec): bigger reflective pond (sky reflection plus sun glow on the water), 14 lily pads, no grass inside the water, wildflower banks round the pond, willows and reeds kept off the camera side, hazy tree line and hills far away, start view now looks at the pond. Headless render only.
+
+- 11 Dec 2026: Garden rebuilt as a misty pond (reflecting water, willows, reeds, wildflower banks, mist, four times of day). Test: open garden/, click each time button, tap the grass and the water, press Wind, then Explore and hold W. Headless software 3D only; not tried on a real phone.

@@ -12,3 +12,5 @@
 - Reef: soft crossing light shafts replace the hard cones, a tall dense kelp forest (230 tall serrated fronds) rings the scene, about 1,800 glowing marine-snow specks drift down, water is a deeper teal. Matches the underwater reference more closely.
 
 - Garden now starts in a Misty Dawn (new first time-of-day button): lavender-pink sky, soft low sun, thick fog (fog distance now changes with the time of day). Added three weeping willows and about 180 pampas reeds around the pond. Matches the misty-pond reference more closely.
+
+- Garden reworked toward the misty-pond reference (11 Dec): bigger reflective pond (sky reflection plus sun glow on the water), 14 lily pads, no grass inside the water, wildflower banks round the pond, willows and reeds kept off the camera side, hazy tree line and hills far away, start view now looks at the pond. Headless render only.

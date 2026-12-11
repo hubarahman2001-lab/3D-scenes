@@ -26,3 +26,6 @@ Instrument Serif, Fraunces and Nunito, self-hosted (SIL Open Font License, licen
 
 ## Design resources used
 Checked on 10 Dec 2026 against the free design skills saved in the tool book, read in full: Emil Kowalski's animation review rules (strong ease-out curves, no animation from scale 0, no ease-in on UI, press scale 0.97, reduced motion respected) and Charles' design-principles floors (44px touch targets, 12px minimum text, 16px inputs, hover effects only on real pointers, visible focus, pinch-zoom never locked). Plus the house rules in RULEBOOK.md: drawn SVG icons instead of emoji, self-hosted fonts, its own look.
+
+## Explore mode (walk or swim)
+Press Explore in the Garden to walk through it, or in the Reef to swim. Desktop: click the scene, then W A S D (Space up and Shift down in the Reef), mouse to look, Esc to stop. Phone: left stick moves, drag to look. The original orbit view is still there when Explore is off.

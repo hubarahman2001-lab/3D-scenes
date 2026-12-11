@@ -1,6 +1,7 @@
 // © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {makeExplorer} from '../explore.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -296,12 +297,13 @@ composer.addPass(bloom);
 function resize(){renderer.setSize(innerWidth,innerHeight,false);composer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<.8?66:50;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 
+const ex=makeExplorer({camera,canvas,ctl,bar:document.querySelector('#bar'),ground:Hg,bounds:RAD-.6,eye:1.7,speed:3.4,onChange:on=>{document.querySelector('#hint').textContent=on?'You are walking in the garden. Click the grass to plant a flower.':'Drag to look around, even underneath. Tap the grass to plant a flower.';}});
 // ---------- loop ----------
 const clock=new THREE.Clock();let T0=0,gust=0;const t00=performance.now()/1000;
 function frame(){
   const dt=Math.min(.05,clock.getDelta()),T=performance.now()/1000-t00;T0=T;U.uTime.value=T;
   gust=Math.max(0,gust-dt*.35);U.uGust.value=sm(0,.5,gust)*Math.min(1,gust*2.5);
-  ctl.update();mixTo(1-Math.exp(-dt*2.2));
+  if(!ex.on)ctl.update();else ex.update(dt);mixTo(1-Math.exp(-dt*2.2));
   TYPES.forEach(Ty=>{let any=false;for(let i=0;i<Ty.items.length;i++){const it=Ty.items[i],age=(T-it.t0)/1.4;if(age<1.05){any=true;
     dummy.position.set(it.x,it.y,it.z);dummy.rotation.set(0,it.r,0);dummy.scale.setScalar(Math.max(.0001,it.s*ease(age)));dummy.updateMatrix();Ty.mesh.setMatrixAt(i,dummy.matrix);}}
     if(any)Ty.mesh.instanceMatrix.needsUpdate=true;});

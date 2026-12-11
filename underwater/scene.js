@@ -127,12 +127,21 @@ const coralMat=()=>caustify(new THREE.MeshStandardMaterial({roughness:.6,side:TH
 
 // ---------- fish ----------
 const fishGeo=(()=>{
-  const body=new THREE.SphereGeometry(.5,14,10);body.scale(1.5,.78,.3);
-  const tail=new THREE.ConeGeometry(.3,.5,4);tail.rotateZ(-Math.PI/2);tail.scale(1,1.5,.2);tail.translate(-.95,0,0);
-  const fin=new THREE.ConeGeometry(.16,.4,3);fin.rotateZ(-Math.PI/2);fin.scale(1,1.1,.12);fin.translate(-.15,.36,0);
-  const g=mergeGeometries([body,tail,fin]);
+  const body=new THREE.SphereGeometry(.5,22,16);body.scale(1.55,.82,.34);
+  // forked tail (two blades)
+  const tU=new THREE.ConeGeometry(.26,.62,4);tU.rotateZ(-Math.PI/2);tU.scale(1,1.2,.14);tU.rotateZ(.42);tU.translate(-1.0,.16,0);
+  const tL=new THREE.ConeGeometry(.26,.62,4);tL.rotateZ(-Math.PI/2);tL.scale(1,1.2,.14);tL.rotateZ(-.42);tL.translate(-1.0,-.16,0);
+  // dorsal fin along the back
+  const dor=new THREE.ConeGeometry(.2,.52,3);dor.scale(.9,1,.1);dor.translate(-.1,.5,0);
+  // two pectoral (side) fins
+  const pL=new THREE.ConeGeometry(.13,.38,3);pL.rotateX(.5);pL.rotateZ(-.9);pL.scale(1,1,.5);pL.translate(.18,-.08,.2);
+  const pR=new THREE.ConeGeometry(.13,.38,3);pR.rotateX(-.5);pR.rotateZ(-.9);pR.scale(1,1,.5);pR.translate(.18,-.08,-.2);
+  const g=mergeGeometries([body,tU,tL,dor,pL,pR]);
   const p=g.attributes.position,col=new Float32Array(p.count*3);
-  for(let i=0;i<p.count;i++){const y=p.getY(i),x=p.getX(i),k=.62+.55*sm(-.35,.35,-y);const h=sm(.05,.75,x)*.0;col[i*3]=k;col[i*3+1]=k;col[i*3+2]=k;}
+  for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    let k=.6+.5*sm(-.4,.4,-y);                                   // lighter belly, darker back
+    if(Math.abs(x-.52)<.17&&Math.abs(y-.12)<.12&&Math.abs(z)>.08)k*=.1;  // dark eye on each side
+    col[i*3]=k;col[i*3+1]=k;col[i*3+2]=k;}
   g.setAttribute('color',new THREE.BufferAttribute(col,3));return g;
 })();
 const fishMat=sway(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.35,metalness:.2,emissive:0x112233,emissiveIntensity:.3}),'fish',

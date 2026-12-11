@@ -23,6 +23,7 @@ footer{position:fixed;bottom:max(10px,env(safe-area-inset-bottom));width:100%;te
 .fish{animation:drift 6s ease-in-out infinite}.f2{animation-duration:8s;animation-direction:reverse}
 .kelp{transform-origin:50% 100%;animation:sway 5s ease-in-out infinite;transform-box:fill-box}
 .sun{animation:bob 7s ease-in-out infinite}.tree{transform-origin:175px 426px;animation:sway 6s ease-in-out infinite}
+.jelly{animation:bob 7s ease-in-out infinite}.j2{animation-duration:9s;animation-direction:reverse}.f3{animation-duration:7s}
 .label{animation:rise 1s .15s var(--ease) both}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 @media(max-width:700px){main{flex-direction:column}.half{flex:1}.half:hover{flex:1}

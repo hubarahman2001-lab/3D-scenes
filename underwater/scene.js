@@ -2,6 +2,9 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 const $=s=>document.querySelector(s);
 const canvas=$('#c');
@@ -256,7 +259,11 @@ $('#bDrift').classList.toggle('on',ctl.autoRotate);
 $('#bSound').onclick=e=>{audio();soundOn=!soundOn;if(ac.state==='suspended')ac.resume();amb.gain.setTargetAtTime(soundOn?.28:0,ac.currentTime,.4);e.currentTarget.classList.toggle('on',soundOn);if(soundOn)blub(600);};
 addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F')feed();});
 
-function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<.8?72:58;camera.updateProjectionMatrix();}
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.55,.75,.72);
+composer.addPass(bloom);
+function resize(){renderer.setSize(innerWidth,innerHeight,false);composer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.fov=camera.aspect<.8?72:58;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 
 // ---------- more life: turtle, manta rays, clownfish anemones, shipwreck, treasure, plankton glow ----------
@@ -359,7 +366,7 @@ function frame(){
   const wt=(T*.9)%120;whale.position.set(-50+wt*.85,11+Math.sin(T*.2)*.6,-30);whale.rotation.z=Math.sin(T*.4)*.03;
   fill.position.set(ctl.target.x+Math.sin(T*.2)*3,2.5,ctl.target.z+Math.cos(T*.2)*3);
   ticks.forEach(f=>f(T,dt));
-  renderer.render(scene,camera);
+  composer.render();
   requestAnimationFrame(frame);
 }
 frame();

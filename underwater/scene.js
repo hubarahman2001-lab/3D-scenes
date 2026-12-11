@@ -12,10 +12,10 @@ const canvas=$('#c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
 renderer.toneMapping=THREE.NeutralToneMapping;
-const FOG=0x0b5a78;
+const FOG=0x0a4d66;
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(FOG);
-scene.fog=new THREE.FogExp2(FOG,.046);
+scene.fog=new THREE.FogExp2(FOG,.036);
 const camera=new THREE.PerspectiveCamera(58,1,.1,160);
 camera.position.set(-3,6.2,13.5);
 const ctl=new OrbitControls(camera,canvas);
@@ -219,11 +219,26 @@ const rays=[];
 {
   const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,
     vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:'varying vec2 vUv;uniform float uTime;void main(){float a=pow(vUv.y,1.6)*(.65+.35*sin(uTime*.5+vUv.x*18.));gl_FragColor=vec4(vec3(.45,.9,1.)*a*.2,1.);}'});
-  for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.CylinderGeometry(rr(1.6,3),rr(.15,.5),18,18,1,true),mat);
-    m.position.set(rr(-14,14),5,rr(-14,10));m.rotation.z=.2;m.rotation.x=rr(-.1,.1);rays.push([m,m.position.x,rr(0,6.28)]);scene.add(m);}
+    fragmentShader:'varying vec2 vUv;uniform float uTime;void main(){float x=abs(vUv.x-.5)*2.;float bell=pow(1.-x*x,2.2);float a=bell*pow(vUv.y,1.2)*(1.-smoothstep(.75,1.,1.-vUv.y)*0.)*(.7+.3*sin(uTime*.45+vUv.x*9.+vUv.y*3.));gl_FragColor=vec4(vec3(.5,.95,1.)*a*.16,1.);}'});
+  for(let i=0;i<14;i++){const w=rr(2.2,5),g=new THREE.PlaneGeometry(w,26,1,1),a=new THREE.Mesh(g,mat),m=new THREE.Group(),b=new THREE.Mesh(g,mat);b.rotation.y=Math.PI/2;m.add(a,b);
+    m.position.set(rr(-20,20),9,rr(-20,12));m.rotation.z=.22+rr(-.06,.06);m.rotation.y=rr(0,3);rays.push([m,m.position.x,rr(0,6.28)]);scene.add(m);}
 }
-
+// ---------- tall kelp forest and marine snow ----------
+{
+  const g=new THREE.PlaneGeometry(.5,1,6,70);g.translate(0,.5,0);const p=g.attributes.position,col=new Float32Array(p.count*3);
+  for(let i=0;i<p.count;i++){const y=p.getY(i),x=p.getX(i),saw=Math.abs(((y*46)%1)-.5)*2,wd=y<.08?.25:(.3+.7*saw)*(1-.35*y);
+    p.setX(i,x*wd*.9);p.setZ(i,Math.sin(y*20)*.04);const k=y;col[i*3]=.1+.3*k;col[i*3+1]=.2+.38*k;col[i*3+2]=.05+.06*k;}
+  g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();
+  const mat=sway(new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.6,emissive:0x1d4a12,emissiveIntensity:.5}),'kelpTall',
+   'float ph=instanceMatrix[3].x*1.3+instanceMatrix[3].z*1.1;float y_=transformed.y;transformed.x+=(sin(uTime*.55+ph+y_*2.1)*.55+sin(uTime*1.3+ph*2.+y_*5.)*.1)*y_*y_*.9;transformed.z+=cos(uTime*.45+ph*1.2+y_*1.8)*.4*y_*y_;');
+  const n=230,m=new THREE.InstancedMesh(g,mat,n);
+  for(let i=0;i<n;i++){const a=R()*6.283,d=rr(17,36),x=Math.cos(a)*d,z=Math.sin(a)*d*.8-2,h=rr(10,19);
+    dummy.position.set(x,H(x,z)-.2,z);dummy.rotation.set(0,R()*6.28,0);dummy.scale.set(rr(.8,1.3),h,1);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,new THREE.Color().setHSL(rr(.18,.27),rr(.5,.8),rr(.55,.9)));}
+  m.frustumCulled=false;scene.add(m);
+  const NS=1800,sp=new Float32Array(NS*3);for(let i=0;i<NS;i++){sp[i*3]=rr(-26,26);sp[i*3+1]=rr(0,20);sp[i*3+2]=rr(-26,18);}
+  const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+  const snow=new THREE.Points(sg,new THREE.PointsMaterial({map:(()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,32,32);return new THREE.CanvasTexture(c);})(),color:0xd8fff8,size:.16,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending}));snow.frustumCulled=false;scene.add(snow);window.__snow=()=>{const a=sg.attributes.position.array;for(let i=0;i<NS;i++){a[i*3+1]-=.012+(i%7)*.0016;a[i*3]+=Math.sin(T*.3+i)*.002;if(a[i*3+1]<0)a[i*3+1]=20;}sg.attributes.position.needsUpdate=true;};
+}
 // ---------- whale far away ----------
 const whale=new THREE.Group();
 {
@@ -376,7 +391,7 @@ function frame(){
     if(bub.p[i*3+1]>13){bub.p[i*3+1]=H(bub.p[i*3],bub.p[i*3+2]);bub.v[i]=rr(.4,1.4);}}
   bub.geo.attributes.position.needsUpdate=true;
   // rays + whale + fill light
-  rays.forEach(([m,x0,ph])=>{m.position.x=x0+Math.sin(T*.12+ph)*1.4;});
+  rays.forEach(([m,x0,ph])=>{m.position.x=x0+Math.sin(T*.12+ph)*1.4;});window.__snow&&window.__snow();
   const wt=(T*.9)%120;whale.position.set(-50+wt*.85,11+Math.sin(T*.2)*.6,-30);whale.rotation.z=Math.sin(T*.4)*.03;
   if(ex.on)fill.position.copy(camera.position);else fill.position.set(ctl.target.x+Math.sin(T*.2)*3,2.5,ctl.target.z+Math.cos(T*.2)*3);
   ticks.forEach(f=>f(T,dt));

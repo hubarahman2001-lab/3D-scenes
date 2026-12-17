@@ -35,3 +35,7 @@ Checked on 10 Dec 2026 against the free design skills saved in the tool book, re
 
 ## Explore mode (walk or swim)
 Press Explore in the Garden to walk through it, or in the Reef to swim. Desktop: click the scene, then W A S D (Space up and Shift down in the Reef), mouse to look, Esc to stop. Phone: left stick moves, drag to look. The original orbit view is still there when Explore is off.
+
+
+## Textures
+The Garden ground uses a photo-scanned texture (Ground037) from ambientCG, licence CC0 (free for any use, including commercial). Files and a credit note are in `garden/textures/`.

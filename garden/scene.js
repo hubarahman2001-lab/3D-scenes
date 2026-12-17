@@ -108,7 +108,9 @@ const ground=(()=>{const N=170,g=new THREE.PlaneGeometry(2*RAD+30,2*RAD+30,N,N);
     const near=sm(.1,-.1,h),k=.5+.5*Math.sin(x*.9)*Math.sin(z*.8)+.25*nz(x*2,z*2);
     t.copy(gr1).lerp(gr2,Math.min(1,Math.max(0,k*.8))).lerp(dry,sm(.9,1.6,pondD(x,z))*.2).lerp(mud,near);col.set([t.r,t.g,t.b],i*3);}
   g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();
-  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));scene.add(m);return m;})();
+  const tl=new THREE.TextureLoader(),lt=(f,srgb)=>{const t=tl.load('textures/'+f+'.jpg');t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(46,46);t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t;};
+  // Real ground texture (ambientCG Ground037, CC0) under the painted vertex colours, so the banks show soil, moss and leaf litter up close.
+  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true,map:lt('ground_detail',true),normalMap:lt('ground_normal',false)}));scene.add(m);return m;})();
 
 // ---------- the pond: a real mirror with ripples, fresnel and a sun glint ----------
 const WU={uTime:U.uTime,uSun:U.uSun,uDeep:{value:C(0x5a5870)},uFog:{value:C(0xe9d4de)},uDens:{value:.03},uSky:{value:C(0xf3d6da)},uSC:{value:C(0xffe2d2)},uRip:{value:Array.from({length:6},()=>new THREE.Vector4(0,0,-99,0))}};
